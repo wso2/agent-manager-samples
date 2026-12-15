@@ -26,7 +26,9 @@ from tools import build_tools
 
 log = logging.getLogger("it-helpdesk")
 
-MODEL = "gpt-4o-mini"
+# OpenAI retires gpt-4o-mini in January 2027. GPT-5 models accept only the default
+# temperature; langchain-openai drops the temperature=0 below for them on its own.
+MODEL = "gpt-5.4-mini"
 
 SYSTEM_PROMPT_TEMPLATE = (
     "You are an IT helpdesk agent for {company_name}. "
